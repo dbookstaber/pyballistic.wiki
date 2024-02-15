@@ -10,4 +10,4 @@ From the [U.S. Standard Atmosphere, 1976](https://www.ngdc.noaa.gov/stp/space-we
 
 Standard temperature at altitude $T_m(H) = T_0 + L_m \cdot H$
 
-Standard pressure at altitude $P(H) = P_b \left( 1+ \frac{H \cdot L_m}{T_m} \right)^{\frac{g_0 \cdot M_0}{R^* \cdot L_m}} $
+Standard pressure at altitude $P(H) = P_b \left( 1+ \frac{H \cdot L_m}{T_m} \right)^{\frac{-g_0 \cdot M_0}{R^* \cdot L_m}} $
