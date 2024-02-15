@@ -6,7 +6,7 @@ From the [U.S. Standard Atmosphere, 1976](https://www.ngdc.noaa.gov/stp/space-we
 * $T_0 = 288.15 \text{ K}$  (Standard temperature at sea level)
 * $M_0 = 28.9644 \text{ kg/kmol}$  (Mass of dry air)
 * $L_m = -6.5 \text{ K/km}$  (Temperature Lapse Rate)
-* $R^* = 8.31432 \times 10^-3 \text{ N·m/(kmol·K)}$  (Gas constant)
+* $R^* = 8.31432 \times 10^{-3} \text{ N·m/(kmol·K)}$  (Gas constant)
 
 Standard temperature at altitude $T_m(H) = T_0 + L_m \cdot H$
 
