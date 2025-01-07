@@ -14,11 +14,17 @@ Standard pressure at altitude $P(H) = P_b \left( 1+ \frac{H \cdot L_m}{T_m} \rig
 
 # Installation
 
-It is not necessary to run `setup.py build_ext --inplace` or `py -m build` then install from dist, because the package has long been configured for self-assembly.  More clear way to build and install exts is:
+It is not necessary to run `setup.py build_ext --inplace` or `py -m build` then install from dist, because the package has long been configured for self-assembly.  More clear way to build and install exts from repo root:
 
-`cd  ./py_ballisticcalc.exts`
-`pip install -e .`
+    cd  ./py_ballisticcalc.exts
+    pip install -e .
 
-to remove just `pip uninstall py_ballisticcalc.exts`
+To remove just `pip uninstall py_ballisticcalc.exts`
 
-(This is because when installing through pip it tries to build wheel using `setup.py` or `pyproject.toml`, which creates an isolated environment, downloads build dependencies (like setuptools and cython) and then builds wheel, then installs package using this wheel.  So if using -e flag it installs it locally in editable mode (not to the site packages).  Then if you change the code in pyx/pxd you can re-run `pip install -e .` to recompile binaries.  With pure python modules you should not rerun pip install after changes, except in cases when you added entries to pyproject.toml, setup.py, etc.
+This is because when installing through pip it tries to build wheel using `setup.py` or `pyproject.toml`, which creates an isolated environment, downloads build dependencies (like setuptools and cython) and then builds wheel, then installs package using this wheel.  So if using -e flag it installs it locally in editable mode (not to the site packages).  Then if you change the code in pyx/pxd you can re-run `pip install -e .` to recompile binaries.  With pure python modules you should not rerun pip install after changes, except in cases when you added entries to pyproject.toml, setup.py, etc.
+
+Or to ensure all dependencies, from repo-root:
+```
+pip install -e .[dev,charts]
+pip install -e ./py_ballisticcalc.exts[dev]
+```
