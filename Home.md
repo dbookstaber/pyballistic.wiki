@@ -11,3 +11,14 @@ From the [U.S. Standard Atmosphere, 1976](https://www.ngdc.noaa.gov/stp/space-we
 Standard temperature at altitude $T_m(H) = T_0 + L_m \cdot H$
 
 Standard pressure at altitude $P(H) = P_b \left( 1+ \frac{H \cdot L_m}{T_m} \right)^{\frac{-g_0 \cdot M_0}{R^* \cdot L_m}} $
+
+# Installation
+
+It is not necessary to run `setup.py build_ext --inplace` or `py -m build` then install from dist, because the package has long been configured for self-assembly.  More clear way to build and install exts is:
+
+`cd  ./py_ballisticcalc.exts`
+`pip install -e .`
+
+to remove just `pip uninstall py_ballisticcalc.exts`
+
+(This is because when installing through pip it tries to build wheel using `setup.py` or `pyproject.toml`, which creates an isolated environment, downloads build dependencies (like setuptools and cython) and then builds wheel, then installs package using this wheel.  So if using -e flag it installs it locally in editable mode (not to the site packages).  Then if you change the code in pyx/pxd you can re-run `pip install -e .` to recompile binaries.  With pure python modules you should not rerun pip install after changes, except in cases when you added entries to pyproject.toml, setup.py, etc.
