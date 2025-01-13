@@ -28,3 +28,10 @@ Or to ensure all dependencies, from repo-root:
 pip install -e .[dev,charts]
 pip install -e ./py_ballisticcalc.exts[dev]
 ```
+
+Alternative:
+```
+cd ./py_ballisticcalc.exts
+pip install cython
+python setup.py build_ext --inplace
+```
