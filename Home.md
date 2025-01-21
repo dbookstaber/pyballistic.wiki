@@ -35,3 +35,15 @@ cd ./py_ballisticcalc.exts
 pip install cython
 python setup.py build_ext --inplace
 ```
+
+# Documentation
+
+## Coordinates
+
+* x: distance (downrange): Positive is the direction projectile leaves muzzle
+* y: vertical (drop): Positive is up
+* z: windage (horizontal): Positive is towards right
+
+For Wind (ref `conditions.py::Wind`):
+* direction_from = 0 degrees (12 O'Clock) is blowing from behind shooter.
+* direction_from = 90 degrees (3 O'Clock) is blowing from shooter's left towards right.
