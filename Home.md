@@ -37,6 +37,7 @@ python setup.py build_ext --inplace
 ```
 
 # Documentation
+Code should use [Google style DocStrings](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html).
 
 ## Coordinates
 
