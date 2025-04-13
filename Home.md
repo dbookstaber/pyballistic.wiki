@@ -39,10 +39,14 @@ python setup.py build_ext --inplace
 # Documentation
 Code should use [Google style DocStrings](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html).
 
+[Good example of documentation style we want for this project](https://docs.pydantic.dev/latest).
+
 ## [MkDocs](https://www.mkdocs.org/getting-started/#adding-pages)
 Use pure package installed only, because `mkdocs` can't read docstrings from `.pyx` and `.pyd`.  To prepare venv for mkdocs use `pip install -e .[docs]`.
 
 Then start server by running `mkdocs serve`.  Modify `mkdocs.yml` and `docs/**/*.md` on the fly to see changes.
+
+# Usage Notes
 
 ## Coordinates
 
