@@ -46,6 +46,10 @@ Use pure package installed only, because `mkdocs` can't read docstrings from `.p
 
 Then start server by running `mkdocs serve`.  Modify `mkdocs.yml` and `docs/**/*.md` on the fly to see changes.
 
+Helpful references:
+
+* https://squidfunk.github.io/mkdocs-material/reference/
+
 # Usage Notes
 
 ## Coordinates
