@@ -14,7 +14,7 @@ Standard pressure at altitude $P(H) = P_b \left( 1+ \frac{H \cdot L_m}{T_m} \rig
 
 # Installation
 
-It is not necessary to run `setup.py build_ext --inplace` or `py -m build` then install from dist, because the package has long been configured for self-assembly.  More clear way to build and install exts from repo root:
+It is not necessary to run `setup.py build_ext --inplace` or `py -m build` then install from dist, because the package has long been configured for self-assembly.  More clear way to build and install `exts` (cython extensions) from repo root:
 
     cd  ./py_ballisticcalc.exts
     pip install -e .
@@ -35,6 +35,27 @@ cd ./py_ballisticcalc.exts
 pip install cython
 python setup.py build_ext --inplace
 ```
+
+Now with `uv`:
+
+* `uv pip install -e py_ballisticcalc_exts --no-cache`
+* `uv sync --dev` alone will removes exts
+* `python .\py_ballisticcalc.exts\scripts\cleanup.py` should removes old build artifacts
+* `uv sync --dev --extra exts --no-cache` should force rebuild
+
+
+## Development
+`uv sync --python="3.12" --dev --extra exts`
+
+(Without the `--python` argument it will default to the earliest supported version of Python.)
+
+Then to get into the virtual environment that creates run: `.venv\Scripts\activate`
+
+## Test
+
+* `pytest tests`
+* `pytest tests --engine="scipy_engine"`
+* `pytest tests/zero_finding.py --"cythonized_euler_engine"`
 
 # Documentation
 Code should use [Google style DocStrings](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html).
