@@ -53,7 +53,7 @@ Then to get into the virtual environment that creates run: `.venv\Scripts\activa
 
 ## Test
 
-* `pytest tests`
+* `pytest tests` ... add ` -o log_cli=true -o log_cli_level=WARNING` to display logger statements even on success.
 * `pytest tests --engine="scipy_engine"`
 * `pytest tests/zero_finding.py --"cythonized_euler_engine"`
 
