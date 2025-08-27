@@ -57,6 +57,17 @@ Then to get into the virtual environment that creates run: `.venv\Scripts\activa
 * `pytest tests --engine="scipy_engine"`
 * `pytest tests/zero_finding.py --"cythonized_euler_engine"`
 
+### Coverage
+
+* `pytest --cov=py_ballisticcalc --cov-report=term-missing` lists coverage% and lines missing coverage by module.
+* `pytest --cov=py_ballisticcalc --cov-report=html` generates HTML report in `htmlcov` subfolders
+
+We can also include cython coverage.
+```shell
+python scripts\sync_cython_sources.py
+pytest --engine="cythonized_rk4_engine" --cov=py_ballisticcalc --cov=py_ballisticcalc_exts --cov-report=html
+```
+
 # Documentation
 Code should use [Google style DocStrings](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html).
 
