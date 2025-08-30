@@ -55,7 +55,15 @@ Then to get into the virtual environment that creates run: `.venv\Scripts\activa
 
 * `pytest tests` ... add ` -o log_cli=true -o log_cli_level=WARNING` to display logger statements even on success.
 * `pytest tests --engine="scipy_engine"`
-* `pytest tests/zero_finding.py --"cythonized_euler_engine"`
+* `pytest tests/zero_finding.py --engine="cythonized_euler_engine"`
+
+There are also Cython-specific tests in the Cython project subfolder: `pytest .\py_ballisticcalc.exts\tests --engine"cythonized_rk4_engine"`
+
+[This Powershell script](https://gist.github.com/dbookstaber/0a612a900928a91840c1f7668873d7c5) tests all engines and produces a summary.
+
+**Docstrings:** `pydocstyle .\py_ballisticcalc\`
+
+**Doctests:** `.\scripts\run_doctest.py`
 
 ### Coverage
 
