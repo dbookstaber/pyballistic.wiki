@@ -1,17 +1,3 @@
-# Atmospheric calculations
-From the [U.S. Standard Atmosphere, 1976](https://www.ngdc.noaa.gov/stp/space-weather/online-publications/miscellaneous/us-standard-atmosphere-1976/us-standard-atmosphere_st76-1562_noaa.pdf) model, from sea level to 11km altitude:
-
-* H = altitude
-* $g_0 = 9.80665 \text{ m/s²}$  (Gravitational constant at sea level)
-* $T_0 = 288.15 \text{ K}$  (Standard temperature at sea level)
-* $M_0 = 28.9644 \text{ kg/kmol}$  (Mass of dry air)
-* $L_m = -6.5 \text{ K/km}$  (Temperature Lapse Rate)
-* $R^* = 8.31432 \times 10^{-3} \text{ N·m/(kmol·K)}$  (Gas constant)
-
-Standard temperature at altitude $T_m(H) = T_0 + L_m \cdot H$
-
-Standard pressure at altitude $P(H) = P_b \left( 1+ \frac{H \cdot L_m}{T_m} \right)^{\frac{-g_0 \cdot M_0}{R^* \cdot L_m}} $
-
 # Installation
 
 It is not necessary to run `setup.py build_ext --inplace` or `py -m build` then install from dist, because the package has long been configured for self-assembly.  More clear way to build and install `exts` (cython extensions) from repo root:
@@ -61,11 +47,6 @@ There are also Cython-specific tests in the Cython project subfolder: `pytest .\
 
 [This Powershell script](https://gist.github.com/dbookstaber/0a612a900928a91840c1f7668873d7c5) tests all engines and produces a summary.
 
-**Docstrings:** `pydocstyle .\py_ballisticcalc\`
-
-**Doctests:** `.\scripts\run_doctest.py`
-
-`uv run ruff check`
 
 ### Coverage
 
@@ -77,6 +58,13 @@ We can also include cython coverage.
 python scripts\sync_cython_sources.py
 pytest --engine="cythonized_rk4_engine" --cov=py_ballisticcalc --cov=py_ballisticcalc_exts --cov-report=html
 ```
+
+## Other checks
+
+1. `mypy`
+2. `uv run ruff check`
+3. **Docstrings:** `pydocstyle .\py_ballisticcalc\`
+4. **Doctests:** `.\scripts\run_doctest.py`
 
 # Documentation
 Code should use [Google style DocStrings](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html).
@@ -103,3 +91,18 @@ Helpful references:
 For Wind (ref `conditions.py::Wind`):
 * direction_from = 0 degrees (12 O'Clock) is blowing from behind shooter.
 * direction_from = 90 degrees (3 O'Clock) is blowing from shooter's left towards right.
+
+# Atmospheric calculations
+From the [U.S. Standard Atmosphere, 1976](https://www.ngdc.noaa.gov/stp/space-weather/online-publications/miscellaneous/us-standard-atmosphere-1976/us-standard-atmosphere_st76-1562_noaa.pdf) model, from sea level to 11km altitude:
+
+* H = altitude
+* $g_0 = 9.80665 \text{ m/s²}$  (Gravitational constant at sea level)
+* $T_0 = 288.15 \text{ K}$  (Standard temperature at sea level)
+* $M_0 = 28.9644 \text{ kg/kmol}$  (Mass of dry air)
+* $L_m = -6.5 \text{ K/km}$  (Temperature Lapse Rate)
+* $R^* = 8.31432 \times 10^{-3} \text{ N·m/(kmol·K)}$  (Gas constant)
+
+Standard temperature at altitude $T_m(H) = T_0 + L_m \cdot H$
+
+Standard pressure at altitude $P(H) = P_b \left( 1+ \frac{H \cdot L_m}{T_m} \right)^{\frac{-g_0 \cdot M_0}{R^* \cdot L_m}} $
+
