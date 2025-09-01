@@ -30,7 +30,7 @@ Now with `uv`:
 * `uv sync --dev --extra exts --no-cache` should force rebuild
 
 
-## Development
+# Development
 `uv sync --python="3.12" --dev --extra exts`
 
 (Without the `--python` argument it will default to the earliest supported version of Python.)
