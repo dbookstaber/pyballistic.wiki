@@ -65,6 +65,8 @@ There are also Cython-specific tests in the Cython project subfolder: `pytest .\
 
 **Doctests:** `.\scripts\run_doctest.py`
 
+`uv run ruff check`
+
 ### Coverage
 
 * `pytest --cov=py_ballisticcalc --cov-report=term-missing` lists coverage% and lines missing coverage by module.
