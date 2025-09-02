@@ -65,6 +65,7 @@ pytest --engine="cythonized_rk4_engine" --cov=py_ballisticcalc --cov=py_ballisti
 2. `uv run ruff check`
 3. **Docstrings:** `pydocstyle .\py_ballisticcalc\`
 4. **Doctests:** `.\scripts\run_doctest.py`
+5. `uv run ruff format --diff` to check Black-style formatting.
 
 # Documentation
 Code should use [Google style DocStrings](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html).
