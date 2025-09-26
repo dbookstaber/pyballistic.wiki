@@ -43,7 +43,9 @@ Then to get into the virtual environment that creates run: `.venv\Scripts\activa
 * `pytest tests --engine="scipy_engine"`
 * `pytest tests/zero_finding.py --engine="cythonized_euler_engine"`
 
-There are also Cython-specific tests in the Cython project subfolder: `pytest .\py_ballisticcalc.exts\tests --engine"cythonized_rk4_engine"`
+There are also Cython-specific tests in the Cython project subfolder:
+* `pytest .\py_ballisticcalc.exts\tests`
+* `pytest .\py_ballisticcalc.exts\tests -m stress` to run stress tests
 
 [This Powershell script](https://gist.github.com/dbookstaber/0a612a900928a91840c1f7668873d7c5) tests all engines and produces a summary.
 
